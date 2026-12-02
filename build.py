@@ -272,6 +272,51 @@ If this policy changes, the updated version will be posted at this address with 
 Questions about this policy: {EMAIL}
 """
 
+YG_PRIVACY = f"""# You're Grounded! Privacy Policy
+
+*Last updated: December 2, 2026*
+
+You're Grounded! ("the app") is a puzzle game made by {STUDIO}. This policy explains what information the app handles and why.
+
+## Information the app stores
+
+Your game progress (levels, stars, coins, boosters and settings) is saved **only on your device**. We do not ask you to create an account.
+
+## Analytics and advertising measurement
+
+The app includes **TinySauce**, the software kit of our publishing partner **Voodoo**, which contains:
+
+- **GameAnalytics**, to understand how the game is played (levels started and finished, session length, crashes). Privacy policy: https://gameanalytics.com/privacy
+- **Facebook SDK** (Meta), to measure installs that come from ads on Facebook and Instagram. Privacy policy: https://www.facebook.com/privacy/policy
+- **Adjust**, to attribute installs to the ad campaign that brought them. Privacy policy: https://www.adjust.com/terms/privacy-policy/
+- **Voodoo**, which receives this analytics data as our publisher. Privacy policy: https://www.voodoo.io/privacy
+
+These services may collect a device advertising identifier, device and network information, approximate location derived from your IP address, and in-game events. On Android you can reset or delete your advertising ID in your device settings.
+
+## Children
+
+The app is not directed at children under 13, and we do not knowingly collect personal information from them.
+
+## Deleting your data
+
+See https://yogeestudios.com/data-deletion.html
+
+## Contact
+
+{EMAIL}
+"""
+
+YG_DELETION = f"""# Data deletion
+
+*Applies to: You're Grounded! and other {STUDIO} games*
+
+Your game progress is stored only on your device: uninstalling the app deletes it.
+
+Analytics and advertising data linked to your device's advertising ID can be deleted on request. Email **{EMAIL}** with the subject "Data deletion" and the name of the game. We will ask our partners (Voodoo, GameAnalytics, Meta, Adjust) to delete the data linked to your device within 30 days and confirm by email.
+
+You can also reset or delete your advertising ID at any time in your device settings (Android: Settings > Privacy > Ads).
+"""
+
 def write(rel, text):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(text)
@@ -292,6 +337,9 @@ def build():
         pol[g["slug"]] = re.sub(r"Yo[Gg]ee Studios?|YOGEE STUDIOS?", STUDIO, pol[g["slug"]])
         write(f"privacy/{g['slug']}.html", page(f"{g['name']} Privacy Policy | {STUDIO}", f'<main class="doc">{pol[g["slug"]]}</main>', depth=1))
     links = "".join(f'<li><a href="{g["slug"]}.html">{html.escape(g["name"])}</a></li>' for g in GAMES if g.get("docs", True))
+    # unlisted pages for games still in publisher talks (needed for store and Facebook setup)
+    write("privacy/youre-grounded.html", page(f"You're Grounded! Privacy Policy | {STUDIO}", f'<main class="doc">{md_to_html(YG_PRIVACY)}</main>', depth=1))
+    write("data-deletion.html", page(f"Data deletion | {STUDIO}", f'<main class="doc">{md_to_html(YG_DELETION)}</main>'))
     write("privacy/index.html", page(f"Privacy | {STUDIO}", f'<main class="doc"><h1>Privacy policies</h1><p>Each game has its own policy.</p><ul>{links}</ul></main>', depth=1))
 
     # ---- support
