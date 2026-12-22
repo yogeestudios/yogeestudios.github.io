@@ -274,7 +274,7 @@ Questions about this policy: {EMAIL}
 
 YG_PRIVACY = f"""# You're Grounded! Privacy Policy
 
-*Last updated: December 2, 2026*
+_Last updated: December 22, 2026_
 
 You're Grounded! ("the app") is a puzzle game made by {STUDIO}. This policy explains what information the app handles and why.
 
@@ -282,16 +282,25 @@ You're Grounded! ("the app") is a puzzle game made by {STUDIO}. This policy expl
 
 Your game progress (levels, stars, coins, boosters and settings) is saved **only on your device**. We do not ask you to create an account.
 
-## Analytics and advertising measurement
+## Your choice about tracking
 
-The app includes **TinySauce**, the software kit of our publishing partner **Voodoo**, which contains:
+On iPhone and iPad, the app shows Apple's tracking permission request the first time you open it, before any analytics or ads start. If you choose "Ask App Not to Track", your device's advertising identifier (IDFA) is not used and the game plays the same. You can change this any time in Settings > Privacy & Security > Tracking.
 
-- **GameAnalytics**, to understand how the game is played (levels started and finished, session length, crashes). Privacy policy: https://gameanalytics.com/privacy
-- **Facebook SDK** (Meta), to measure installs that come from ads on Facebook and Instagram. Privacy policy: https://www.facebook.com/privacy/policy
-- **Adjust**, to attribute installs to the ad campaign that brought them. Privacy policy: https://www.adjust.com/terms/privacy-policy/
-- **Voodoo**, which receives this analytics data as our publisher. Privacy policy: https://www.voodoo.io/privacy
+## Advertising
 
-These services may collect a device advertising identifier, device and network information, approximate location derived from your IP address, and in-game events. On Android you can reset or delete your advertising ID in your device settings.
+The app shows ads provided by **Unity Ads** (Unity Technologies). To deliver and measure ads, Unity Ads may collect a device identifier (including the advertising identifier if you allow tracking), device and network information, approximate location derived from your IP address, and how you interact with ads. Unity's privacy policy: https://unity.com/legal/game-player-and-app-user-privacy-policy
+
+## Analytics
+
+The app uses **GameAnalytics** to understand how the game is played (levels started and finished, session length, purchases, crashes). It may collect a device identifier, device and network information, and approximate location derived from your IP address. Privacy policy: https://gameanalytics.com/privacy
+
+## In-app purchases
+
+Purchases are processed by Apple through the App Store. We never see or store your payment details. Apple shares with the app only what is needed to confirm and restore your purchases.
+
+## Older versions
+
+Version 1.0.5 and earlier show no ads and sell nothing. They include TinySauce, the software kit of Voodoo, which contains GameAnalytics, the Facebook SDK (https://www.facebook.com/privacy/policy) and Adjust (https://www.adjust.com/terms/privacy-policy/) to measure gameplay and installs. See also Voodoo's privacy policy (https://www.voodoo.io/privacy). Version 1.0.6 removed all of these except GameAnalytics.
 
 ## Children
 
